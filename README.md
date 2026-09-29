@@ -22,26 +22,3 @@ Users can explore different locations on the Moon and Mars, select spacecraft, a
 8. Child-friendly space-themed interface
 9. Animated markers and visual effects
 10. Responsive design for different screen sizes
-
-
- Website Flow
-
-Home
-  │
-  ├── Start the Story
-  │       │
-  │       ├── Moon
-  │       │     └── Moon Map
-  │       │           └── Select Spacecraft
-  │       │                 └── Spacecraft Story
-  │       │
-  │       └── Mars
-  │             └── Mars Map
-  │                   └── Select Spacecraft
-  │                         └── Spacecraft Story
-  │
-  ├── Stories
-  │
-  ├── Explore
-  │
-  └── About
