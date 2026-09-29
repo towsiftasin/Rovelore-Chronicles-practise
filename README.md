@@ -1,6 +1,6 @@
-Rovelore Chronicles
+#Rovelore Chronicles
 
-Project Summary
+#Project Summary
 
 Rovelore Chronicles is an interactive storytelling platform that brings the stories of NASA's abandoned and retired equipment on the Moon and Mars to life.
 
@@ -14,7 +14,7 @@ The project aims to bridge the gap between complex space-mission information and
 
 «Every abandoned machine has a story. Rovelore Chronicles brings those stories back to life.»
 
-Objectives
+#Objectives
 
 - Make NASA's space-exploration history more accessible to students.
 - Present complex mission information through simple storytelling.
@@ -22,7 +22,7 @@ Objectives
 - Highlight the scientific contributions of equipment that is no longer operational.
 - Encourage curiosity and interest in planetary science and space exploration.
 
-Key Features
+#Key Features
 
 - Interactive Planetary Exploration — Explore environments inspired by the Moon and Mars.
 - Equipment Discovery — Discover abandoned or retired NASA equipment across the surface.
@@ -30,7 +30,7 @@ Key Features
 - Visual Storytelling — Combine visuals, animations, and narrative to make information engaging.
 - Student-Friendly Learning — Present scientific information in an accessible format.
 
-Technology
+#Technology
 
 The project is built using modern web technologies and NASA's publicly available data and resources.
 
@@ -40,13 +40,13 @@ The project is built using modern web technologies and NASA's publicly available
 - NASA Open Data & Resources
 - AI-assisted development
 
-NASA Space Apps Challenge 2026
+#NASA Space Apps Challenge 2026
 
 Rovelore Chronicles is developed as a project for the NASA Space Apps Challenge 2026, inspired by the challenge:
 
 “Abandoned but not Forgotten: Storytelling about NASA’s Discarded Equipment on the Moon and Mars.”
 
-Vision
+#Vision
 
 Rovelore Chronicles is built around a simple idea:
 
@@ -54,9 +54,9 @@ An explorer does not become insignificant simply because its mission has ended.
 
 The machines left behind on other worlds represent years of engineering, scientific ambition, discovery, and human curiosity. By telling their stories, we can help a new generation understand not only what these machines achieved, but also why their journeys matter.
 
-Team
+#Team
 
-Team Event-Horizon
+##Team Event-Horizon
 
 ---
 
