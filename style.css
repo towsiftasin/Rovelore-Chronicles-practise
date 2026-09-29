@@ -1,0 +1,221 @@
+:root {
+  --gold: #FFC928;
+  --white: #FFFFFF;
+  --navy-deep: #060a1a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Baloo 2', 'Comic Sans MS', cursive, sans-serif;
+  overflow-x: hidden;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background-image: url("1st.jpg");
+   background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ---------- HEADER ---------- */
+/* ============================================
+   SHARED NAVBAR — link this file on EVERY page
+   so the logo and nav links land in the exact
+   same place everywhere. Do not duplicate these
+   rules in each page's own stylesheet.
+============================================ */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 48px 0;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.mainnav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+  position: relative;
+}
+
+.nav-link.active {
+  color: #FFC928;
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 3px;
+  border-radius: 2px;
+  background: #FFC928;
+}
+
+.nav-link:hover:not(.active) {
+  color: #FFC928;
+  opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 24px 0;
+  }
+  .mainnav { gap: 16px; font-size: 0.95rem; }
+}
+ 
+
+/* ---------- HERO ---------- */
+.hero {
+  position: absolute;
+  left: 8.5vw;
+  top: 19vh;
+  z-index: 10;
+  max-width: 60vw;
+}
+
+.hero-arc {
+  position: absolute;
+  left: -6.5vw;
+  top: -2vh;
+}
+
+.hero-swoop {
+  position: absolute;
+  right: 6vw;
+  top: -6vh;
+}
+
+.hero-title {
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.08;
+  font-size: clamp(2rem, 4.6vw, 4.6rem);
+}
+
+.line-1 {
+  position: relative;
+  display: inline-block;
+  color: var(--white);
+}
+
+.hero-star-1 {
+  position: absolute;
+  right: -34px;
+  top: 4px;
+}
+
+.line-2 {
+  display: block;
+  color: var(--gold);
+}
+
+.btn-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 3.5vh;
+}
+
+.btn-start {
+  background: var(--gold);
+  color: #0A1230;
+  border: none;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1.8vw, 1.9rem);
+  padding: clamp(16px, 2.2vh, 26px) clamp(28px, 3vw, 48px);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 0 35px rgba(255,201,40,0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-start:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 40px rgba(255,201,40,0.55);
+}
+
+.ray { flex-shrink: 0; }
+
+/* ---------- TAGLINE ---------- */
+.tagline-wrap {
+  position: absolute;
+  right: 3vw;
+  bottom: 4vh;
+  z-index: 10;
+  text-align: right;
+}
+
+.tagline {
+  font-family: 'Patrick Hand', cursive;
+  font-size: clamp(0.85rem, 1.2vw, 1.3rem);
+  color: var(--white);
+  line-height: 1.4;
+  transform: rotate(-4deg);
+  margin: 0;
+}
+
+.tagline-underline {
+  display: block;
+  margin: 4px 0 0 auto;
+  transform: rotate(-3deg);
+}
+
+.tagline-star { position: absolute; }
+.tagline-star-1 { bottom: -12px; left: -20px; }
+.tagline-star-2 { top: -14px; right: -18px; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1000px) {
+  .hero { max-width: 80vw; top: 16vh; }
+}
+
+@media (max-width: 640px) {
+  .topbar { padding: 16px 20px 0; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .mainnav { gap: 12px; }
+  .hero { left: 6vw; top: 20vh; max-width: 88vw; }
+  .hero-arc, .hero-swoop { display: none; }
+  .hero-star-1 { right: -20px; width: 18px; height: 18px; }
+  .tagline-wrap { right: 4vw; bottom: 2vh; }
+  .btn-start { font-size: 1rem; padding: 14px 24px; }
+}

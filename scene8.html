@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scene 8 – Landing on Mars</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #0b0b2a;
+  }
+
+  /* Fixed background – the uploaded artwork, untouched and never moved.
+     Both Maya and Lena stand on the left; the rover sits further right,
+     so bubbles must stay clear of it. */
+  .scene {
+    position: fixed;
+    inset: 0;
+    background-image: url("story1scene8.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* One reusable speech bubble. Its transform-origin is set to the
+     speaker's mouth so it grows out of the mouth when it appears. */
+  .speech {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.88) translateY(8px);
+    transition: opacity 600ms ease, transform 600ms cubic-bezier(.2, .9, .3, 1.2);
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 20, 0.45));
+  }
+  .speech.show {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  .bubble {
+    position: absolute;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: 240px;
+    padding: 12px 16px;
+    background: rgba(40, 30, 110, 0.72);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    border-radius: 18px;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(5, 5, 40, 0.8);
+    font-family: "Comic Sans MS", "Chalkboard SE", "Trebuchet MS", "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.35;
+    font-weight: 600;
+    text-wrap: balance;
+    box-shadow: 0 0 16px rgba(150, 130, 255, 0.25);
+  }
+  /* Reserves the full size up front so the bubble never jumps while typing */
+  .bubble .rest { visibility: hidden; }
+
+  /* The small triangular pointer aimed at the speaker's mouth */
+  .tail {
+    position: absolute;
+    background: rgba(40, 30, 110, 0.72);
+  }
+
+  .next-btn {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 10;
+    padding: 9px 22px;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #fff;
+    background: rgba(40, 30, 110, 0.82);
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 20, 0.4), 0 0 12px rgba(150, 130, 255, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity 400ms ease, transform 200ms ease, box-shadow 200ms ease, background 200ms ease;
+  }
+  .next-btn.show { opacity: 1; visibility: visible; transform: translateY(0); }
+  .next-btn.show:hover {
+    transform: scale(1.07);
+    background: rgba(90, 70, 210, 0.95);
+    box-shadow: 0 4px 14px rgba(0, 0, 20, 0.45), 0 0 20px rgba(170, 150, 255, 0.75);
+  }
+  .next-btn.show:active { transform: scale(0.95); }
+  .next-btn:focus-visible { outline: 3px solid #ffd76a; outline-offset: 2px; }
+
+  @media (max-width: 700px) {
+    .bubble { font-size: 15px; padding: 10px 13px; border-radius: 15px; max-width: 195px; }
+    .next-btn { right: 16px; bottom: 16px; font-size: 12px; padding: 7px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scene" id="scene">
+  <div class="speech" id="speech">
+    <div class="bubble" id="bubble"><span id="typed"></span><span class="rest" id="rest"></span></div>
+    <div class="tail" id="tail"></div>
+  </div>
+</div>
+<button class="next-btn" id="nextBtn" type="button">NEXT →</button>
+
+<script>
+  const dialogues = [
+    { speaker: "Maya", text: "So now it just lands?", position: "maya", type: "short" },
+    { speaker: "Lena", text: "If only it were that easy. Landing on Mars is one of the hardest parts of the mission.", position: "lena", type: "medium" },
+    { speaker: "Maya", text: "Why?", position: "maya", type: "short" },
+    { speaker: "Lena", text: "Mars has an atmosphere, but it's much thinner than Earth's. A spacecraft arriving from interplanetary space is moving incredibly fast. It has to lose that speed without destroying itself.", position: "lena", type: "long" },
+    { speaker: "Maya", text: "How did Pathfinder do it?", position: "maya", type: "short" },
+    { speaker: "Lena", text: "First came atmospheric entry. Then a parachute helped slow the spacecraft. Then rockets helped control its descent. And then came the most unusual part.", position: "lena", type: "long" },
+    { speaker: "Maya", text: "What?", position: "maya", type: "short" },
+    { speaker: "Lena", text: "Airbags. Huge airbags.", position: "lena", type: "short" },
+    { speaker: "Maya", text: "You're telling me NASA threw a spacecraft at Mars... inside giant airbags?", position: "maya", type: "medium" },
+    { speaker: "Lena", text: "That's basically what happened.", position: "lena", type: "short" },
+    { speaker: "Maya", text: "That sounds crazy!", position: "maya", type: "short" },
+    { speaker: "Lena", text: "It sounds crazy until you understand the engineering. The airbags were designed to absorb the energy of the impact. Pathfinder's airbags were inflated before reaching the surface. After touchdown, the airbag-encased spacecraft bounced across the Martian surface more than 15 times before coming to rest.", position: "lena", type: "long" },
+    { speaker: "Maya", text: "More than fifteen times?!", position: "maya", type: "short" },
+    { speaker: "Lena", text: "Yes. Imagine bouncing a spacecraft across another planet.", position: "lena", type: "medium" },
+    { speaker: "Maya", text: "What if the airbags ripped?", position: "maya", type: "short" },
+    { speaker: "Lena", text: "Then the mission could have ended before Sojourner ever touched Martian soil.", position: "lena", type: "medium" }
+  ];
+
+  /* ---- Artwork geometry (pixels of the original image) ----------------
+     x / y   : the speaker's mouth in the image
+     side    : which side of the mouth the bubble sits on
+     gap     : distance from the mouth to the bubble's near edge
+     tipDx   : where the pointer tip ends, relative to the mouth
+               (stops at the cheek so the mouth itself stays visible)
+     bottomDy: bubble bottom relative to mouth height
+     Maya and Lena both stand on the left of the scene, with the
+     Sojourner rover further right; bubbles stay well clear of it.       */
+  const IMG_W = 1620, IMG_H = 971;
+  const SPOTS = {
+    lena: { x: 553,  y: 322, side: "left",  gap: 95, tipDx: -18, bottomDy: -8 },
+    maya: { x: 1200, y: 505, side: "right", gap: 95, tipDx: 18,  bottomDy: -6 }
+  };
+
+  // Bubble width per dialogue "type", in CSS px (desktop)
+  const WIDTHS = { short: 220, medium: 260, long: 340 };
+
+  const scene  = document.getElementById("scene");
+  const speech = document.getElementById("speech");
+  const bubble = document.getElementById("bubble");
+  const tail   = document.getElementById("tail");
+  const typed  = document.getElementById("typed");
+  const rest   = document.getElementById("rest");
+  const btn    = document.getElementById("nextBtn");
+
+  let currentDialogue = 0;
+  let current = null;       // key of the current speaker spot
+  let currentWidth = WIDTHS.short;
+  let typing = false;
+  let busy = false;
+  let typeTimer = null;
+
+  /* Works out where the artwork is drawn (cover) and pins the bubble and its
+     pointer to the current speaker's mouth. The background itself never moves. */
+  function positionBubble() {
+    if (!current) return;
+    const spot = SPOTS[current];
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const s = Math.max(vw / IMG_W, vh / IMG_H);
+    const iw = IMG_W * s, ih = IMG_H * s;
+    const ox = (vw - iw) / 2, oy = (vh - ih) / 2;   // matches background-position: center
+
+    const mx = ox + spot.x * s;
+    const my = oy + spot.y * s;
+    const margin = 10;
+
+    const nearEdge = spot.side === "right" ? mx + spot.gap * s : mx - spot.gap * s;
+    const avail = spot.side === "right" ? vw - nearEdge - margin : nearEdge - margin;
+    let maxW = vw <= 700 ? Math.min(195, avail) : Math.min(currentWidth, vw * 0.32, avail);
+    maxW = Math.max(maxW, 130);
+    bubble.style.maxWidth = maxW + "px";
+
+    const bw = bubble.offsetWidth, bh = bubble.offsetHeight;
+    let bx = spot.side === "right" ? nearEdge : nearEdge - bw;
+    bx = Math.max(margin, Math.min(bx, vw - margin - bw));
+    let by = my + spot.bottomDy * s - bh;
+    by = Math.max(margin, Math.min(by, vh - margin - bh));
+    const bottom = by + bh;
+
+    bubble.style.left = bx + "px";
+    bubble.style.top = by + "px";
+
+    // Pointer: base on the bubble edge facing the mouth, tip at the mouth
+    const baseX = spot.side === "right" ? bx + 2 : bx + bw - 2;
+    const y1 = Math.max(by + 10, bottom - 32);
+    const y2 = Math.max(by + 20, bottom - 10);
+    const tipX = mx + spot.tipDx * s, tipY = my;
+    const minX = Math.min(baseX, tipX), maxX = Math.max(baseX, tipX);
+    const minY = Math.min(y1, tipY),    maxY = Math.max(y2, tipY);
+    tail.style.left = minX + "px";
+    tail.style.top = minY + "px";
+    tail.style.width = (maxX - minX) + "px";
+    tail.style.height = (maxY - minY) + "px";
+    tail.style.clipPath =
+      "polygon(" + (baseX - minX) + "px " + (y1 - minY) + "px, " +
+                   (baseX - minX) + "px " + (y2 - minY) + "px, " +
+                   (tipX - minX) + "px " + (tipY - minY) + "px)";
+
+    // The bubble grows out of the speaker's mouth
+    speech.style.transformOrigin = mx + "px " + my + "px";
+  }
+
+  function typeText(text) {
+    clearInterval(typeTimer);
+    let i = 0;
+    typing = true;
+    typed.textContent = "";
+    rest.textContent = text;
+    typeTimer = setInterval(function () {
+      i++;
+      typed.textContent = text.slice(0, i);
+      rest.textContent = text.slice(i);
+      if (i >= text.length) finishTyping(text);
+    }, 36);
+  }
+
+  function finishTyping(text) {
+    clearInterval(typeTimer);
+    typed.textContent = text;
+    rest.textContent = "";
+    typing = false;
+  }
+
+  function showDialogue(i) {
+    const d = dialogues[i];
+    const reveal = function () {
+      rest.textContent = d.text;
+      typed.textContent = "";
+      current = d.position;
+      currentWidth = WIDTHS[d.type] || WIDTHS.short;
+      positionBubble();
+      void speech.offsetWidth;                 // apply the new position before fading in
+      speech.classList.add("show");
+      btn.textContent = i === dialogues.length - 1 ? "CONTINUE →" : "NEXT →";
+      btn.classList.add("show");
+      busy = false;
+      typing = true;                            // a click before typing starts just completes the line
+      setTimeout(function () {
+        if (currentDialogue === i && typing) typeText(d.text);
+      }, 450);
+    };
+
+    if (speech.classList.contains("show")) {
+      busy = true;
+      speech.classList.remove("show");         // current bubble gently disappears
+      setTimeout(reveal, 400);
+    } else {
+      reveal();
+    }
+  }
+
+  function nextDialogue() {
+    if (busy) return;
+    if (typing) {                              // first click completes the sentence
+      finishTyping(dialogues[currentDialogue].text);
+      return;
+    }
+    if (currentDialogue >= dialogues.length - 1) {
+      goToNextScene();
+      return;
+    }
+    currentDialogue++;
+    showDialogue(currentDialogue);
+  }
+
+  function goToNextScene() {
+     window.location.href = ("scene9.html")
+  }
+
+  btn.addEventListener("click", nextDialogue);
+  window.addEventListener("resize", positionBubble);
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight") {
+      if (document.activeElement !== btn) { e.preventDefault(); nextDialogue(); }
+    }
+  });
+
+  window.addEventListener("load", function () {
+    currentDialogue = 0;
+    setTimeout(function () { showDialogue(0); }, 500);
+  });
+</script>
+</body>
+</html>

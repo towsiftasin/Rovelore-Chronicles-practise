@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scene 1 – Maya and the Night Sky</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #0b0b2a;
+  }
+
+  /* Fixed background – the uploaded artwork, untouched */
+  .scene {
+    position: fixed;
+    inset: 0;
+    background-image: url("story1scene1.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* Everything that belongs to Maya's speech lives here.
+     Its transform-origin is set (in JS) to Maya's mouth so the
+     bubble grows out of her mouth when it appears. */
+  .maya-dialogue {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+    transition: opacity 600ms ease, transform 600ms cubic-bezier(.2, .9, .3, 1.2);
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 20, 0.45));
+  }
+  .maya-dialogue.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .bubble {
+    position: absolute;
+    box-sizing: border-box;
+    width: 280px;
+    max-width: 30vw;
+    padding: 14px 18px;
+    background: rgba(40, 30, 110, 0.82);
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(5, 5, 40, 0.95), 0 0 10px rgba(5, 5, 40, 0.8);
+    font-family: "Comic Sans MS", "Chalkboard SE", "Trebuchet MS", "Segoe UI", sans-serif;
+    font-size: 18px;
+    line-height: 1.35;
+    font-weight: 600;
+  }
+  /* Reserves the full height up front so the bubble never jumps while typing */
+  .bubble .rest { visibility: hidden; }
+
+  .continue-btn {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    left: auto;
+    top: auto;
+    margin: 0;
+    z-index: 10;
+    padding: 9px 22px;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #fff;
+    background: rgba(40, 30, 110, 0.82);
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    border-radius: 999px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity 400ms ease, transform 400ms ease, background 200ms ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 20, 0.4);
+  }
+  .continue-btn.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .continue-btn:hover { background: rgba(90, 70, 210, 0.95); }
+  .continue-btn:focus-visible { outline: 3px solid #ffd76a; outline-offset: 2px; }
+
+  @media (max-width: 700px) {
+    .bubble { font-size: 15px; padding: 11px 14px; border-radius: 16px; max-width: none; }
+    .continue-btn { font-size: 12px; padding: 6px 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scene" id="scene">
+  <div class="maya-dialogue" id="dialogue">
+    <div class="bubble" id="bubble"><span id="typed"></span><span class="rest" id="rest"></span></div>
+  </div>
+  <button class="continue-btn" id="continueBtn" type="button">CONTINUE →</button>
+</div>
+
+<script>
+  const LINE = "The sky is so beautiful! I wish I could explore it!";
+
+  /* ---- Artwork geometry (pixels of the original image) ---------------
+     Tune MOUTH_X / MOUTH_Y if you ever swap the artwork.               */
+  const IMG_W = 1974, IMG_H = 797;
+  const MOUTH_X = 478, MOUTH_Y = 352;   // Maya's mouth in the image
+  const FOCUS_X = 0.30;                 // on tall/narrow screens keep Maya in view
+
+  const scene = document.getElementById("scene");
+  const dialogue = document.getElementById("dialogue");
+  const bubble = document.getElementById("bubble");
+  const typed = document.getElementById("typed");
+  const rest = document.getElementById("rest");
+  const btn = document.getElementById("continueBtn");
+
+  rest.textContent = LINE;
+
+  /* Recomputes where the image is drawn (cover), then pins the bubble,
+     to Maya's mouth. */
+  function layout() {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const s = Math.max(vw / IMG_W, vh / IMG_H);          // "cover" scale
+    const iw = IMG_W * s, ih = IMG_H * s;
+    const ox = Math.min(0, Math.max(vw - iw, vw / 2 - FOCUS_X * iw));
+    const oy = (vh - ih) / 2;
+
+    scene.style.backgroundSize = iw + "px " + ih + "px";
+    scene.style.backgroundPosition = ox + "px " + oy + "px";
+
+    const mx = ox + MOUTH_X * s;
+    const my = oy + MOUTH_Y * s;
+
+    // Box sits right beside Maya's mouth, its lower-left corner at mouth level
+    let bx = mx + 50 * s;
+    const margin = 12;
+    let bw = Math.min(280, vw * 0.3);
+    const avail = vw - bx - margin;
+    if (vw <= 700) bw = Math.min(220, Math.max(avail, 150));
+    else if (bw > avail) bw = Math.max(avail, 150);
+    if (bx + bw > vw - margin) bx = vw - margin - bw;
+
+    bubble.style.maxWidth = "none";
+    bubble.style.width = bw + "px";
+    bubble.style.left = bx + "px";
+    const bh = bubble.offsetHeight;
+    let by = my - bh + 8 * s;
+    if (by < margin) by = margin;
+
+    bubble.style.top = by + "px";
+
+    // Bubble grows out of Maya's mouth
+    dialogue.style.transformOrigin = mx + "px " + my + "px";
+
+  }
+
+  function typeWriter(done) {
+    let i = 0;
+    const timer = setInterval(function () {
+      i++;
+      typed.textContent = LINE.slice(0, i);
+      rest.textContent = LINE.slice(i);
+      if (i >= LINE.length) {
+        clearInterval(timer);
+        done();
+      }
+    }, 45);
+  }
+
+  function goToNextScene() {
+    window.location.href = ("scene2.html")
+  }
+
+  btn.addEventListener("click", goToNextScene);
+  window.addEventListener("resize", layout);
+
+  window.addEventListener("load", function () {
+    layout();
+    setTimeout(function () {
+      dialogue.classList.add("show");
+      setTimeout(function () {
+        typeWriter(function () {
+          btn.classList.add("show");
+        });
+      }, 600);
+    }, 500);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+:root {
+  --gold: #FFC928;
+  --cyan: #21C8FF;
+  --orange: #FF8A24;
+  --white: #FFFFFF;
+  --navy-deep: #060912;
+  --navy-card: #0B1C2C;
+  --mars-card: #2A0E08;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-image: url("2nd.png");
+   background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  color: var(--white);
+  font-family: 'Baloo 2', 'Comic Sans MS', cursive, sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  gap: 1.5vh;
+}
+
+/* ---------- HEADER ---------- */
+/* ============================================
+   SHARED NAVBAR — link this file on EVERY page
+   so the logo and nav links land in the exact
+   same place everywhere. Do not duplicate these
+   rules in each page's own stylesheet.
+============================================ */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 48px 0;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.mainnav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+  position: relative;
+}
+
+.nav-link.active {
+  color: #FFC928;
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 3px;
+  border-radius: 2px;
+  background: #FFC928;
+}
+
+.nav-link:hover:not(.active) {
+  color: #FFC928;
+  opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 24px 0;
+  }
+  .mainnav { gap: 16px; font-size: 0.95rem; }
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  text-align: center;
+  padding: 0 24px;
+  flex: 0 0 auto;
+}
+
+.hero-heading-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hero-arc { flex-shrink: 0; margin-top: 10px; width: clamp(50px, 6vh, 100px); height: auto; }
+.hero-star { flex-shrink: 0; align-self: flex-start; margin-top: 8px; width: clamp(20px, 3vh, 34px); height: auto; }
+
+.hero-title {
+  font-size: clamp(1.8rem, 5.2vh, 3.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.c-white { color: var(--white); }
+.c-gold { color: var(--gold); }
+
+.hero-sub {
+  font-size: clamp(1.1rem, 2.6vh, 1.8rem);
+  font-weight: 600;
+  color: var(--white);
+  margin: 1vh 0 0;
+}
+
+/* ---------- CARDS ---------- */
+.cards {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 2.5vw;
+  padding: 1vh 48px;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+}
+
+.card {
+  width: min(400px, 40vw);
+  max-width: 100%;
+  min-height: 26vh;
+  border-radius: 28px;
+  padding: 1.8vh 1.8vw;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 24px;
+  border-width: 5px;
+  border-style: solid;
+  box-shadow: 0 0 40px rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+
+.card-art {
+  flex: 0 0 40%;
+  border-radius: 18px;
+}
+
+.card-content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.card-mars {
+ background-image: url("mars.png");
+  background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+.card-moon {
+   background-image: url("moon.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.card-title {
+  font-size: clamp(1.4rem, 3vh, 2.2rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--white);
+  margin: 0 0 1.2vh;
+  letter-spacing: 1px;
+}
+
+.card-desc {
+  font-size: clamp(0.8rem, 1.6vh, 1rem);
+  line-height: 1.5;
+  color: var(--white);
+  margin: 0 0 1.8vh;
+  font-weight: 500;
+}
+
+.card-btn {
+  align-self: flex-start;
+  background: var(--gold);
+  color: #0A1230;
+  border: none;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: clamp(0.85rem, 1.6vh, 1rem);
+  padding: 1.2vh 1.8vw;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 20px rgba(255,201,40,0.4);
+}
+
+/* ---------- TAGLINE ---------- */
+.tagline-wrap {
+  position: relative;
+  align-self: flex-end;
+  margin: 0 3vw 1vh 0;
+  flex: 0 0 auto;
+}
+
+.tagline {
+  font-size: clamp(0.9rem, 2vh, 1.5rem);
+  font-weight: 700;
+  color: var(--white);
+  text-align: right;
+  line-height: 1.3;
+  transform: rotate(-4deg);
+  margin: 0;
+}
+
+.tagline-underline {
+  display: block;
+  margin: 4px 0 0 auto;
+  transform: rotate(-3deg);
+}
+
+.tagline-star {
+  position: absolute;
+}
+.tagline-star-1 { bottom: -14px; left: -22px; }
+.tagline-star-2 { top: -16px; right: -22px; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1024px) {
+  .card { width: min(460px, 42vw); padding: 1.6vh 1.4vw; }
+  .topbar { padding: 1.8vh 28px 0; }
+  .mainnav { gap: 20px; }
+}
+
+@media (max-width: 768px) {
+  body { height: auto; min-height: 100vh; overflow: auto; }
+  main { justify-content: flex-start; }
+  .cards { flex-direction: column; align-items: center; padding: 2vh 24px; }
+  .card { width: 100%; max-width: 480px; min-height: unset; flex-direction: column; }
+  .card-art { flex-basis: 140px; }
+  .tagline-wrap { align-self: center; margin: 2vh auto; text-align: center; }
+  .tagline { text-align: center; }
+  .tagline-underline { margin: 4px auto 0; }
+}
+
+@media (max-width: 600px) {
+  .topbar { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .mainnav { gap: 16px; font-size: 0.95rem; }
+  .hero-heading-wrap { flex-wrap: wrap; }
+  .hero-arc, .hero-star { display: none; }
+}

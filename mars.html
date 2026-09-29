@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rovelore Chronicles — Mars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marsc.css">
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- NAVBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 48 40" width="36" height="30">
+          <ellipse cx="22" cy="22" rx="19" ry="6.5" fill="none" stroke="#FFC928" stroke-width="2.5" transform="rotate(-18 22 22)"/>
+          <circle cx="22" cy="20" r="10" fill="#3AA9E0"/>
+          <circle cx="18" cy="16" r="2.6" fill="#0A1230" opacity="0.35"/>
+          <path d="M40 6 L41.4 9.6 L45 11 L41.4 12.4 L40 16 L38.6 12.4 L35 11 L38.6 9.6 Z" fill="#FFC928"/>
+          <path d="M6 26 L6.8 28 L8.8 28.8 L6.8 29.6 L6 31.6 L5.2 29.6 L3.2 28.8 L5.2 28 Z" fill="#FFC928"/>
+        </svg>
+      </span>
+      <span class="brand-name">Rovelore Chronicles</span>
+    </div>
+
+    <nav class="mainnav" aria-label="Main navigation">
+      <button class="nav-link" data-nav="home">Home</button>
+      <button class="nav-link active" data-nav="start">Start the Story</button>
+      <button class="nav-link" data-nav="stories">Stories</button>
+      <button class="nav-link" data-nav="explore">Explore</button>
+      <button class="nav-link" data-nav="about">About</button>
+    </nav>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <button class="back-link" data-nav="start">
+      <span aria-hidden="true">&larr;</span> Back
+    </button>
+
+    <div class="title-row">
+      <span class="mars-icon" aria-hidden="true"></span>
+      <h1 class="page-title">Mars</h1>
+    </div>
+
+    <p class="page-desc">Explore the places where our spacecraft<br>have left their mark.</p>
+  </div>
+
+    <!-- MISSION MARKERS -->
+   <button class="marker marker-1" data-mission="sojourner"> 
+  <span class="marker-icon" aria-hidden="true"> 
+    <svg viewBox="0 0 60 44" width="100%" height="100%"> 
+      <ellipse cx="30" cy="14" rx="12" ry="7" fill="#e6e1d3" stroke="#8a8578" stroke-width="1.5"/> 
+      <line x1="12" y1="14" x2="0" y2="8" stroke="#3a5a8a" stroke-width="3"/> 
+      <line x1="12" y1="14" x2="0" y2="22" stroke="#3a5a8a" stroke-width="3"/> 
+      <line x1="48" y1="14" x2="60" y2="8" stroke="#3a5a8a" stroke-width="3"/> 
+      <line x1="48" y1="14" x2="60" y2="22" stroke="#3a5a8a" stroke-width="3"/> 
+      <line x1="30" y1="20" x2="30" y2="34" stroke="#8a8578" stroke-width="2.5"/> 
+      <rect x="18" y="34" width="24" height="6" rx="2" fill="#c9c4b6"/> 
+    </svg> 
+  </span> 
+
+  <span class="marker-label">
+    Sojourner Rover<br>
+    <span class="marker-sub">(Ares Vallis)</span>
+  </span> 
+
+  <span class="marker-pin" aria-hidden="true"></span> 
+</button>
+
+
+<button class="marker marker-2" data-mission="perseverance"> 
+  <span class="marker-icon" aria-hidden="true"> 
+    <svg viewBox="0 0 60 44" width="100%" height="100%"> 
+      <line x1="30" y1="4" x2="30" y2="14" stroke="#c9c4b6" stroke-width="2.5"/> 
+      <rect x="21" y="0" width="18" height="9" rx="3" fill="#e6e1d3"/> 
+      <circle cx="25" cy="4" r="2" fill="#1a1a1a"/> 
+      <circle cx="35" cy="4" r="2" fill="#1a1a1a"/> 
+      <rect x="12" y="14" width="36" height="14" rx="4" fill="#e6e1d3" stroke="#8a8578" stroke-width="1.5"/> 
+      <circle cx="14" cy="34" r="7" fill="#181818"/> 
+      <circle cx="30" cy="36" r="7.5" fill="#181818"/> 
+      <circle cx="46" cy="34" r="7" fill="#181818"/> 
+    </svg> 
+  </span> 
+
+  <span class="marker-label">
+    Perseverance Rover<br>
+    <span class="marker-sub">(Jezero Crater)</span>
+  </span> 
+
+  <span class="marker-pin" aria-hidden="true"></span> 
+</button>
+
+    <button class="marker marker-3" data-mission="curiosity">
+      <span class="marker-icon" aria-hidden="true">
+        <svg viewBox="0 0 60 44" width="100%" height="100%">
+          <line x1="30" y1="4" x2="30" y2="14" stroke="#c9c4b6" stroke-width="2.5"/>
+          <rect x="21" y="0" width="18" height="9" rx="3" fill="#e6e1d3"/>
+          <circle cx="25" cy="4" r="2" fill="#1a1a1a"/>
+          <circle cx="35" cy="4" r="2" fill="#1a1a1a"/>
+          <rect x="12" y="14" width="36" height="14" rx="4" fill="#e6e1d3" stroke="#8a8578" stroke-width="1.5"/>
+          <circle cx="14" cy="34" r="7" fill="#181818"/>
+          <circle cx="30" cy="36" r="7.5" fill="#181818"/>
+          <circle cx="46" cy="34" r="7" fill="#181818"/>
+        </svg>
+      </span>
+      <span class="marker-label">Curiosity Rover<br><span class="marker-sub">(Gale Crater)</span></span>
+      <span class="marker-pin" aria-hidden="true"></span>
+    </button>
+
+    <button class="marker marker-4" data-mission="opportunity">
+      <span class="marker-icon" aria-hidden="true">
+        <svg viewBox="0 0 60 44" width="100%" height="100%">
+          <line x1="30" y1="4" x2="30" y2="14" stroke="#c9c4b6" stroke-width="2.5"/>
+          <rect x="21" y="0" width="18" height="9" rx="3" fill="#e6e1d3"/>
+          <rect x="6" y="12" width="16" height="9" rx="2" fill="#2b5faa"/>
+          <rect x="38" y="12" width="16" height="9" rx="2" fill="#2b5faa"/>
+          <rect x="12" y="14" width="36" height="14" rx="4" fill="#e6e1d3" stroke="#8a8578" stroke-width="1.5"/>
+          <circle cx="14" cy="34" r="7" fill="#181818"/>
+          <circle cx="30" cy="36" r="7.5" fill="#181818"/>
+          <circle cx="46" cy="34" r="7" fill="#181818"/>
+        </svg>
+      </span>
+      <span class="marker-label">Opportunity Rover<br><span class="marker-sub">(Endeavour Crater)</span></span>
+      <span class="marker-pin" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <!-- COMPASS -->
+  <div class="compass" aria-hidden="true">
+    <svg viewBox="0 0 90 90" width="100%" height="100%">
+      <circle cx="45" cy="45" r="40" fill="rgba(10,18,40,0.55)" stroke="#21C8FF" stroke-width="2"/>
+      <text x="45" y="18" text-anchor="middle" fill="#21C8FF" font-size="12" font-family="Baloo 2, sans-serif" font-weight="700">N</text>
+      <polygon points="45,26 51,58 45,50 39,58" fill="#21C8FF"/>
+    </svg>
+  </div>
+
+  <!-- INSTRUCTION BUTTON -->
+  <div class="instruction">
+    <svg class="ray ray-tl" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><line x1="2" y1="18" x2="10" y2="10" stroke="#FFC928" stroke-width="3" stroke-linecap="round"/></svg>
+    <svg class="ray ray-tr" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><line x1="18" y1="18" x2="10" y2="10" stroke="#FFC928" stroke-width="3" stroke-linecap="round"/></svg>
+    <p>Click on a location<br>to learn more!</p>
+  </div>
+
+</div>
+
+<!-- MISSION MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <h2 id="modalTitle">Mission Title</h2>
+    <p class="modal-location" id="modalLocation">Location</p>
+    <p class="modal-mission-label">Mission:</p>
+    <p class="modal-mission" id="modalMission">Mission name</p>
+    <p class="modal-body" id="modalBody">Description goes here.</p>
+  </div>
+</div>
+
+<script src="marsj.js"></script>
+</body>
+</html>

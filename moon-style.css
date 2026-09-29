@@ -1,0 +1,333 @@
+:root {
+  --gold: #FFC928;
+  --cyan: #29C8FF;
+  --cyan-light: #4ED9FF;
+  --white: #FFFFFF;
+  --moon-1: #dfe5f2;
+  --moon-2: #AABFE4;
+  --moon-3: #7188B8;
+  --moon-4: #526A9A;
+  --ui-1: #07194A;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  
+}
+
+body {
+  font-family: 'Baloo 2', 'Comic Sans MS', cursive, sans-serif;
+  color: var(--white);
+  background-image: url("moon2.png");
+   background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.moon-page {
+  max-width: 1648px;
+  margin: 0 auto;
+  padding: 0 0 4vh;
+}
+
+/* ---------- NAVBAR (sits on plain black) ---------- */
+/* ============================================
+   SHARED NAVBAR — link this file on EVERY page
+   so the logo and nav links land in the exact
+   same place everywhere. Do not duplicate these
+   rules in each page's own stylesheet.
+============================================ */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 48px 0;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.mainnav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+  position: relative;
+}
+
+.nav-link.active {
+  color: #FFC928;
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 3px;
+  border-radius: 2px;
+  background: #FFC928;
+}
+
+.nav-link:hover:not(.active) {
+  color: #FFC928;
+  opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 24px 0;
+  }
+  .mainnav { gap: 16px; font-size: 0.95rem; }
+}
+
+/* ---------- MOON HEADER (sits on plain black) ---------- */
+.moon-header {
+  padding: 2vh 3vw 0;
+}
+
+.back-link {
+  background: none;
+  border: none;
+  color: var(--white);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 1.5vh;
+}
+.back-link:hover { color: var(--cyan-light); }
+
+.title-row { display: flex; align-items: center; gap: 14px; }
+
+.moon-icon {
+  display: inline-block;
+  width: clamp(40px, 4.5vw, 64px);
+  height: clamp(40px, 4.5vw, 64px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--moon-1) 0%, var(--moon-3) 60%, var(--moon-4) 100%);
+  box-shadow: 0 0 14px rgba(113,136,184,0.5);
+}
+
+.page-title {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  font-weight: 800;
+  color: var(--white);
+}
+
+.page-desc {
+  margin: 1vh 0 0;
+  font-size: clamp(0.85rem, 1.3vw, 1.15rem);
+  font-weight: 500;
+  color: var(--white);
+  max-width: 40ch;
+}
+
+
+/* ---------- MARKERS ---------- */
+.marker {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  color: var(--white);
+  transition: transform 0.2s ease, filter 0.2s ease;
+  animation: float 4s ease-in-out infinite;
+}
+.marker:hover, .marker:focus-visible {
+  transform: scale(1.06);
+  filter: brightness(1.15) drop-shadow(0 0 10px rgba(41,200,255,0.6));
+}
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+}
+
+.marker-1 { left: 26%; top: 32%; animation-delay: 0s; }
+.marker-2 { left: 58%; top: 32%; animation-delay: 0.6s; }
+.marker-3 { left: 26%; top: 55%; animation-delay: 1.2s; }
+.marker-4 { left: 76%; top: 48%; animation-delay: 1.8s; }
+.marker-5 { left: 48%; top: 66%; animation-delay: 2.4s; }
+
+.marker-icon {
+  flex-shrink: 0;
+  width: clamp(46px, 5.2vw, 74px);
+  height: clamp(46px, 5.2vw, 74px);
+  border-radius: 50%;
+  background: var(--ui-1);
+  border: 3px solid var(--cyan);
+  padding: 8px;
+  box-shadow: 0 0 16px rgba(41,200,255,0.3);
+}
+
+.marker-label {
+  background: var(--ui-1);
+  border: 2px solid var(--cyan);
+  border-radius: 14px;
+  padding: 8px 16px;
+  font-size: clamp(0.7rem, 1vw, 0.95rem);
+  font-weight: 700;
+  text-align: left;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.marker-sub { font-weight: 500; font-size: 0.9em; }
+
+.marker-pin {
+  position: absolute;
+  left: clamp(23px, 2.6vw, 37px);
+  top: calc(100% + 8px);
+  width: 20px;
+  height: 20px;
+  transform: translateX(-50%);
+  background: var(--cyan);
+  clip-path: path('M10 0 C15.5 0 20 4.3 20 10 C20 16 10 24 10 24 C10 24 0 16 0 10 C0 4.3 4.5 0 10 0 Z');
+  box-shadow: 0 0 14px 4px rgba(41,200,255,0.6);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px 3px rgba(41,200,255,0.5); }
+  50% { box-shadow: 0 0 18px 6px rgba(41,200,255,0.8); }
+}
+
+/* ---------- COMPASS ---------- */
+.compass {
+  position: absolute;
+  left: 2.5vw;
+  bottom: 3vh;
+  width: clamp(60px, 8vw, 100px);
+  height: clamp(60px, 8vw, 100px);
+  z-index: 8;
+}
+
+/* ---------- INSTRUCTION BUTTON ---------- */
+.instruction {
+  position: absolute;
+  right: 2.5vw;
+  bottom: 3vh;
+  z-index: 8;
+  background: var(--ui-1);
+  border: 2px solid var(--cyan);
+  border-radius: 999px;
+  padding: 1.4vh 2vw;
+  box-shadow: 0 0 20px rgba(41,200,255,0.25);
+  transform: rotate(-3deg);
+}
+.instruction p {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(0.75rem, 1.1vw, 1rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--white);
+}
+.ray { position: absolute; }
+.ray-tl { left: -6px; top: -6px; }
+.ray-tr { right: -6px; top: -6px; }
+
+/* ---------- MODAL ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+
+.modal-card {
+  position: relative;
+  background: var(--ui-1);
+  border: 3px solid var(--cyan);
+  border-radius: 20px;
+  padding: 32px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 0 40px rgba(41,200,255,0.25);
+  animation: modal-in 0.2s ease;
+}
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 1.6rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.modal-close:hover { color: var(--cyan-light); }
+
+.modal-card h2 { margin: 0 0 10px; font-size: 1.6rem; color: var(--white); }
+.modal-location-label,
+.modal-mission-label { margin: 0; font-size: 0.85rem; opacity: 0.75; }
+.modal-location { margin: 0 0 12px; color: var(--cyan-light); font-weight: 700; }
+.modal-mission { margin: 0 0 12px; font-weight: 700; }
+.modal-body { margin: 0; line-height: 1.5; font-weight: 500; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  .marker-label { white-space: normal; max-width: 24vw; }
+  .page-desc { max-width: 32ch; }
+}
+
+@media (max-width: 640px) {
+  .topbar { flex-direction: column; align-items: flex-start; padding: 16px 20px 0; gap: 10px; }
+  .mainnav { gap: 12px; }
+  .moon-header { padding: 16px 20px 0; }
+  .marker { transform: scale(0.85); }
+  .marker-label { white-space: normal; max-width: 34vw; font-size: 0.65rem; }
+  .instruction { transform: none; right: 4vw; bottom: 2vh; }
+  .compass { left: 4vw; bottom: 2vh; }
+  .earth-deco { width: 16%; right: 4%; top: 4%; }
+}

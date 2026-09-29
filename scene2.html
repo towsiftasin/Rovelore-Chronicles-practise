@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scene 2 – Maya Meets Commander Lena</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #0b0b2a;
+  }
+
+  /* Fixed background – the uploaded artwork, untouched */
+  .scene {
+    position: fixed;
+    inset: 0;
+    background-image: url("story1scene2.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  /* Only used on phones, where the tall screen crops the wide artwork
+     and the view slides to whoever is speaking */
+  .scene.pan { transition: background-position 700ms ease; }
+
+  /* One reusable speech bubble. Its transform-origin is set to the
+     speaker's mouth so it grows out of the mouth when it appears. */
+  .speech {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+    transition: opacity 550ms ease, transform 550ms cubic-bezier(.2, .9, .3, 1.2);
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 20, 0.45));
+  }
+  .speech.show {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  .bubble {
+    position: absolute;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: 260px;
+    padding: 12px 16px;
+    background: rgba(40, 30, 110, 0.82);
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    border-radius: 18px;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(5, 5, 40, 0.8);
+    font-family: "Comic Sans MS", "Chalkboard SE", "Trebuchet MS", "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.35;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  /* Reserves the full size up front so the bubble never jumps while typing */
+  .bubble .rest { visibility: hidden; }
+
+  /* The small triangular pointer aimed at the speaker's mouth */
+  .tail {
+    position: absolute;
+    background: rgba(40, 30, 110, 0.82);
+  }
+
+  .next-btn {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 10;
+    padding: 9px 22px;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #fff;
+    background: rgba(40, 30, 110, 0.82);
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 20, 0.4), 0 0 12px rgba(150, 130, 255, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity 400ms ease, transform 200ms ease, box-shadow 200ms ease, background 200ms ease;
+  }
+  .next-btn.show { opacity: 1; visibility: visible; transform: translateY(0); }
+  .next-btn.show:hover {
+    transform: scale(1.07);
+    background: rgba(90, 70, 210, 0.95);
+    box-shadow: 0 4px 14px rgba(0, 0, 20, 0.45), 0 0 20px rgba(170, 150, 255, 0.75);
+  }
+  .next-btn.show:active { transform: scale(0.95); }
+  .next-btn:focus-visible { outline: 3px solid #ffd76a; outline-offset: 2px; }
+
+  @media (max-width: 700px) {
+    .bubble { font-size: 15px; padding: 10px 13px; border-radius: 15px; }
+    .next-btn { right: 16px; bottom: 16px; font-size: 12px; padding: 7px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scene" id="scene">
+  <div class="speech" id="speech">
+    <div class="bubble" id="bubble"><span id="typed"></span><span class="rest" id="rest"></span></div>
+    <div class="tail" id="tail"></div>
+  </div>
+</div>
+<button class="next-btn" id="nextBtn" type="button">NEXT →</button>
+
+<script>
+  const dialogues = [
+    { speaker: "Lena", text: "Would you like to go on an adventure with me?", position: "lena" },
+    { speaker: "Maya", text: "Who are you?", position: "maya" },
+    { speaker: "Lena", text: "I'm Commander Lena. What's your name?", position: "lena" },
+    { speaker: "Maya", text: "I'm Maya!", position: "maya" },
+    { speaker: "Lena", text: "What a lovely name. Would you like to join me?", position: "lena" },
+    { speaker: "Maya", text: "Yes! Of course.", position: "maya" }
+  ];
+
+  /* ---- Artwork geometry (pixels of the original image) ----------------
+     x / y      : the speaker's mouth in the image
+     side       : which side of the mouth the bubble sits on
+     gap        : distance from the mouth to the bubble's near edge
+     tipDx      : where the pointer tip ends, relative to the mouth
+                  (stops at the cheek so the mouth itself stays visible)
+     bottomDy   : bubble bottom relative to mouth height                  */
+  const IMG_W = 1672, IMG_H = 941;
+  const SPOTS = {
+    maya: { x: 477,  y: 462, side: "right", gap: 72,  tipDx: 18,  bottomDy: -4 },
+    lena: { x: 1000, y: 214, side: "left",  gap: 100, tipDx: -32, bottomDy: 12 }
+  };
+
+  const scene  = document.getElementById("scene");
+  const speech = document.getElementById("speech");
+  const bubble = document.getElementById("bubble");
+  const tail   = document.getElementById("tail");
+  const typed  = document.getElementById("typed");
+  const rest   = document.getElementById("rest");
+  const btn    = document.getElementById("nextBtn");
+
+  let index = -1;
+  let current = null;       // key of the current speaker spot
+  let typing = false;
+  let busy = false;
+  let typeTimer = null;
+
+  /* Works out where the artwork is drawn (cover) and pins the bubble and its
+     pointer to the current speaker's mouth. */
+  function positionBubble() {
+    if (!current) return;
+    const spot = SPOTS[current];
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const s = Math.max(vw / IMG_W, vh / IMG_H);
+    const iw = IMG_W * s, ih = IMG_H * s;
+    const oy = (vh - ih) / 2;
+    let ox = (vw - iw) / 2;                       // centered, like background-position: center
+
+    // Phones crop the wide artwork: slide it so the speaker has room for the bubble
+    const phone = vw <= 700;
+    if (phone) {
+      const anchor = spot.side === "right" ? 0.28 : 0.72;
+      ox = Math.min(0, Math.max(vw - iw, vw * anchor - spot.x * s));
+    }
+    scene.style.backgroundSize = iw + "px " + ih + "px";
+    scene.style.backgroundPosition = ox + "px " + oy + "px";
+
+    const mx = ox + spot.x * s;
+    const my = oy + spot.y * s;
+    const margin = 10;
+
+    // Bubble width: compact, a little wider rather than taller
+    const nearEdge = spot.side === "right" ? mx + spot.gap * s : mx - spot.gap * s;
+    const avail = spot.side === "right" ? vw - nearEdge - margin : nearEdge - margin;
+    let maxW = phone ? Math.min(240, avail) : Math.min(260, vw * 0.25);
+    maxW = Math.max(maxW, 130);
+    bubble.style.maxWidth = maxW + "px";
+
+    const bw = bubble.offsetWidth, bh = bubble.offsetHeight;
+    let bx = spot.side === "right" ? nearEdge : nearEdge - bw;
+    bx = Math.max(margin, Math.min(bx, vw - margin - bw));
+    let by = my + spot.bottomDy * s - bh;
+    by = Math.max(margin, Math.min(by, vh - margin - bh));
+    const bottom = by + bh;
+
+    bubble.style.left = bx + "px";
+    bubble.style.top = by + "px";
+
+    // Pointer: base on the bubble edge facing the mouth, tip at the mouth
+    const baseX = spot.side === "right" ? bx + 2 : bx + bw - 2;
+    const y1 = Math.max(by + 10, bottom - 32);
+    const y2 = Math.max(by + 20, bottom - 10);
+    const tipX = mx + spot.tipDx * s, tipY = my;
+    const minX = Math.min(baseX, tipX), maxX = Math.max(baseX, tipX);
+    const minY = Math.min(y1, tipY),    maxY = Math.max(y2, tipY);
+    tail.style.left = minX + "px";
+    tail.style.top = minY + "px";
+    tail.style.width = (maxX - minX) + "px";
+    tail.style.height = (maxY - minY) + "px";
+    tail.style.clipPath =
+      "polygon(" + (baseX - minX) + "px " + (y1 - minY) + "px, " +
+                   (baseX - minX) + "px " + (y2 - minY) + "px, " +
+                   (tipX - minX) + "px " + (tipY - minY) + "px)";
+
+    // The bubble grows out of the speaker's mouth
+    speech.style.transformOrigin = mx + "px " + my + "px";
+  }
+
+  function typeText(text, done) {
+    clearInterval(typeTimer);
+    let i = 0;
+    typing = true;
+    typed.textContent = "";
+    rest.textContent = text;
+    typeTimer = setInterval(function () {
+      i++;
+      typed.textContent = text.slice(0, i);
+      rest.textContent = text.slice(i);
+      if (i >= text.length) finishTyping(text);
+    }, 38);
+  }
+
+  function finishTyping(text) {
+    clearInterval(typeTimer);
+    typed.textContent = text;
+    rest.textContent = "";
+    typing = false;
+  }
+
+  function showDialogue(i) {
+    const d = dialogues[i];
+    const reveal = function () {
+      rest.textContent = d.text;
+      typed.textContent = "";
+      current = d.position;
+      if (window.innerWidth <= 700) {
+        scene.classList.add("pan");
+        setTimeout(function () { scene.classList.remove("pan"); }, 800);
+      }
+      positionBubble();
+      void speech.offsetWidth;                 // apply the new position before fading in
+      speech.classList.add("show");
+      btn.textContent = i === dialogues.length - 1 ? "CONTINUE →" : "NEXT →";
+      btn.classList.add("show");
+      busy = false;
+      typing = true;                           // a click before typing starts just completes the line
+      setTimeout(function () {
+        if (index === i && typing) typeText(d.text);
+      }, 450);
+    };
+
+    if (speech.classList.contains("show")) {
+      busy = true;
+      speech.classList.remove("show");         // current bubble gently disappears
+      setTimeout(reveal, 400);
+    } else {
+      reveal();
+    }
+  }
+
+  function nextDialogue() {
+    if (busy) return;
+    if (typing) {                              // first click completes the sentence
+      finishTyping(dialogues[index].text);
+      return;
+    }
+    if (index >= dialogues.length - 1) {
+      goToNextScene();
+      return;
+    }
+    index++;
+    showDialogue(index);
+  }
+
+  function goToNextScene() {
+    window.location.href = ("scene3.html")
+  }
+
+  btn.addEventListener("click", nextDialogue);
+  window.addEventListener("resize", positionBubble);
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight") {
+      if (document.activeElement !== btn) { e.preventDefault(); nextDialogue(); }
+    }
+  });
+
+  window.addEventListener("load", function () {
+    index = 0;
+    setTimeout(function () { showDialogue(0); }, 500);
+  });
+</script>
+</body>
+</html>

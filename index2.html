@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rovelore Chronicles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style2.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-logo" aria-hidden="true">
+      <svg viewBox="0 0 48 40" width="36" height="30">
+        <ellipse cx="22" cy="22" rx="19" ry="6.5" fill="none" stroke="#FFC928" stroke-width="2.5" transform="rotate(-18 22 22)"/>
+          <circle cx="22" cy="20" r="10" fill="#3AA9E0"/>
+          <circle cx="18" cy="16" r="2.6" fill="#0A1230" opacity="0.35"/>
+          <path d="M40 6 L41.4 9.6 L45 11 L41.4 12.4 L40 16 L38.6 12.4 L35 11 L38.6 9.6 Z" fill="#FFC928"/>
+          <path d="M6 26 L6.8 28 L8.8 28.8 L6.8 29.6 L6 31.6 L5.2 29.6 L3.2 28.8 L5.2 28 Z" fill="#FFC928"/>
+      </svg>
+    </span>
+    <span class="brand-name">Rovelore Chronicles</span>
+  </div>
+  <nav class="mainnav" aria-label="Main navigation">
+    <button class="nav-link" data-nav="home">Home</button>
+    <button class="nav-link active" data-nav="start">Start the Story</button>
+    <button class="nav-link" data-nav="stories">Stories</button>
+    <button class="nav-link" data-nav="explore">Explore</button>
+    <button class="nav-link" data-nav="about">About</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-heading-wrap">
+      <svg class="hero-arc" viewBox="0 0 120 90" width="100" height="80" aria-hidden="true">
+        <path d="M100 10 C 40 10, 15 45, 20 80" fill="none" stroke="#FFC928" stroke-width="4" stroke-linecap="round"/>
+        <path d="M8 70 L20 80 L32 68" fill="none" stroke="#FFC928" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <h1 class="hero-title">
+        <span class="c-white">Where will your</span><br>
+        <span class="c-gold">story begin?</span>
+      </h1>
+
+      <svg class="hero-star" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+        <path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#FFC928"/>
+      </svg>
+    </div>
+
+    <p class="hero-sub">Choose a world to explore</p>
+  </section>
+
+  <section class="cards">
+    <article class="card card-mars">
+      <div class="card-art" aria-hidden="true"></div>
+      <div class="card-content">
+        <h2 class="card-title">Mars</h2>
+        <p class="card-desc">Explore the red planet and<br>discover the machines that<br>still stand beneath its sky.</p>
+        <button class="card-btn" data-nav="mars">Explore Mars <span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </article>
+
+    <article class="card card-moon">
+      <div class="card-art" aria-hidden="true"></div>
+      <div class="card-content">
+        <h2 class="card-title">Moon</h2>
+        <p class="card-desc">Travel across the lunar surface<br>and uncover the machines<br>left behind.</p>
+        <button class="card-btn" data-nav="moon">Explore Moon <span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </article>
+  </section>
+
+  <section class="tagline-wrap" aria-hidden="false">
+    <p class="tagline">Two worlds.<br>Countless stories.</p>
+    <svg class="tagline-underline" viewBox="0 0 200 20" width="180" height="18" aria-hidden="true">
+      <path d="M2 12 C 40 2, 90 18, 140 8 C 160 4, 175 10, 198 6" fill="none" stroke="#FFC928" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <svg class="tagline-star tagline-star-1" viewBox="0 0 40 40" width="14" height="14" aria-hidden="true">
+      <path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#FFC928"/>
+    </svg>
+    <svg class="tagline-star tagline-star-2" viewBox="0 0 40 40" width="18" height="18" aria-hidden="true">
+      <path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#FFC928"/>
+    </svg>
+  </section>
+</main>
+
+<script src="script2.js"></script>
+</body>
+</html>
