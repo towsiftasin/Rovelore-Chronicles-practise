@@ -56,8 +56,14 @@ The machines left behind on other worlds represent years of engineering, scienti
 
 # Team
 
-## Team Event-Horizon
-
+Team name:**Event-Horizon**
+Team members-
+**Al Sadaf Bi Nazim(Researcher)**
+**Towsif Muhammad Tasin(UI/UX designer)**
+**Anindita Roy(Researcher)**
+**Mohammad Rabihath Hossain(Web developer)**
+**Mohammed Ahnaf Hossain Arham(Video Editor)
+**
 ---
 
 Rovelore Chronicles — Exploring the stories left behind on other worlds.
