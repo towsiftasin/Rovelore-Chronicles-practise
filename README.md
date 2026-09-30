@@ -62,7 +62,7 @@ Team members-
 
 Al Sadaf Bi Nazim(Researcher)
 
-Towsif Muhammad Tasin(UI/UX designer)
+Towsif Muhammad Tasin(UI/UX designer and Front-end devloper)
 
 Anindita Roy(Researcher)
 
