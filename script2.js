@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const routes = {
     home: 'index.html', // stays on current page
-    start: 'start.html',
+    start: 'index2.html',
     stories: 'stories.html',
     explore: 'explore.html',
     about: 'about.html',
